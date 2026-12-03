@@ -9,3 +9,5 @@ jobs:
         uses: actions/checkout@v2
       - name: Validate
         run: docker run --rm -w /src -v $GITHUB_WORKSPACE:/src puppet/pdk:latest validate
+      - name: Unit tests
+        run: docker run --rm -w /src -v $GITHUB_WORKSPACE:/src puppet/pdk:latest test unit
