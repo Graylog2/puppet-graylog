@@ -3,7 +3,6 @@ default:
   provisioner: docker
   images:
     - litmusimage/ubuntu:24.04
-    - litmusimage/ubuntu:26.04
     - litmusimage/debian:12
     - litmusimage/debian:13
     - litmusimage/rockylinux:8
@@ -14,7 +13,6 @@ debian:
   provisioner: docker
   images:
     - litmusimage/ubuntu:24.04
-    - litmusimage/ubuntu:26.04
     - litmusimage/debian:12
     - litmusimage/debian:13
 redhat:
@@ -27,4 +25,4 @@ redhat:
 single:
   provisioner: docker
   images:
-    - litmusimage/ubuntu:26.04
+    - litmusimage/ubuntu:24.04
