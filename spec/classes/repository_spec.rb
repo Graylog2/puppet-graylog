@@ -20,6 +20,8 @@ describe 'graylog::repository' do
         it {
           is_expected.to contain_file('/etc/apt/trusted.gpg.d/graylog-keyring.gpg')
             .with_ensure('absent')
+            .that_requires('Apt::Source[graylog]')
+            .that_notifies('Exec[apt_update]')
         }
         it {
           is_expected.to contain_apt__keyring('graylog-keyring.gpg')
