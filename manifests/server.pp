@@ -27,7 +27,7 @@ class graylog::server (
     fail('Missing "root_password_sha2" config setting!')
   }
 
-  $data = merge($graylog::params::default_config, $config)
+  $data = $graylog::params::default_config + $config
 
   $notify = $restart_on_package_upgrade ? {
     true    => Service['graylog-server'],
