@@ -20,8 +20,9 @@ class graylog::repository::apt (
 
   # Remove the legacy globally-trusted key
   file { '/etc/apt/trusted.gpg.d/graylog-keyring.gpg':
-    ensure => absent,
-    notify => Exec['apt_update'],
+    ensure  => absent,
+    require => Apt::Source['graylog'],
+    notify  => Exec['apt_update'],
   }
 
   apt::keyring { $keyring_name:
