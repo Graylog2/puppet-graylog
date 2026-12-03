@@ -15,7 +15,7 @@ class graylog::repository::apt (
   anchor { 'graylog::repository::apt::begin': }
 
   if !defined(Package[$apt_transport_package]) {
-    ensure_packages([$apt_transport_package])
+    stdlib::ensure_packages([$apt_transport_package])
   }
 
   # Remove the legacy globally-trusted key
