@@ -7,7 +7,7 @@ describe 'init class' do
     let(:pp) do
       <<-CODE
         class { 'graylog::repository':
-          version => '6.1'
+          version => '7.2'
         }
         -> class { 'graylog::server':
           config          => {

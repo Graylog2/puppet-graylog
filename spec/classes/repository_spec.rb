@@ -33,7 +33,7 @@ describe 'graylog::repository' do
             .with_comment('The official Graylog package repository')
             .with_location('https://downloads.graylog.org/repo/debian/')
             .with_release('stable')
-            .with_repos('6.1')
+            .with_repos('7.2')
             .with_include({ 'deb' => true, 'src' => false })
             .with_keyring('/etc/apt/keyrings/graylog-keyring.gpg')
             .that_requires(
@@ -71,7 +71,7 @@ describe 'graylog::repository' do
         it {
           is_expected.to contain_yumrepo('graylog')
             .with_descr('The official Graylog package repository')
-            .with_baseurl('https://downloads.graylog.org/repo/el/stable/6.1/$basearch/')
+            .with_baseurl('https://downloads.graylog.org/repo/el/stable/7.2/$basearch/')
             .with_enabled(true)
             .with_gpgcheck(true)
             .that_requires(['File[/etc/pki/rpm-gpg/RPM-GPG-KEY-graylog]'])

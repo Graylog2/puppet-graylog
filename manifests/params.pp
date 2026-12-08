@@ -1,5 +1,5 @@
 class graylog::params {
-  $major_version = '6.1'
+  $major_version = '7.2'
   $package_name = 'graylog-server'
   $package_version = 'installed'
 
