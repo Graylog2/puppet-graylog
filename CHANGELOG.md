@@ -1,3 +1,16 @@
+## 3.0.0 (2026-12-08)
+
+**ATTENTION:** This major release removes the `graylog::allinone` class and
+requires Puppet >= 7.0 and `puppetlabs/apt` >= 9.2.0.
+
+- Remove the `graylog::allinone` class and the Vagrant-based tests. ([#79](https://github.com/Graylog2/puppet-graylog/pull/79), @avitacco)
+- Mark the `server.conf` file as sensitive to avoid leaking secrets in diffs and reports. ([#67](https://github.com/Graylog2/puppet-graylog/pull/67), @stevenpost)
+- Install the APT repository key via `apt::keyring` and reference it with `signed-by` instead of trusting it globally. The legacy `/etc/apt/trusted.gpg.d/graylog-keyring.gpg` file is removed. ([#84](https://github.com/Graylog2/puppet-graylog/pull/84), @fabianspannagel)
+- Update `puppetlabs/apt` version constraint to `>= 9.2.0 < 11.0.0`. ([#73](https://github.com/Graylog2/puppet-graylog/pull/73), [#84](https://github.com/Graylog2/puppet-graylog/pull/84))
+- Require Puppet >= 7.0. ([#73](https://github.com/Graylog2/puppet-graylog/pull/73), @avitacco)
+- Add support for Ubuntu 22.04 and 24.04, Debian 12, and OracleLinux, Rocky Linux and AlmaLinux 8 and 9. ([#75](https://github.com/Graylog2/puppet-graylog/pull/75), @avitacco)
+- Update default Graylog version to 7.2.
+
 ## 2.1.0 (2025-01-10)
 
 - Remove usage of legacy tags. ([#70](https://github.com/Graylog2/puppet-graylog/pull/70), @avitacco)
